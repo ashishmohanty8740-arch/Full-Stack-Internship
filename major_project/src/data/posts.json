@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "title": "Getting Started with React",
+        "category": "React",
+        "description": "Learn the fundamentals of React development.",
+        "image": "/images/react.jpg",
+        "content": "React is a JavaScript library used to build interactive user interfaces. It allows developers to create reusable components and manage application state efficiently. JSX, props and state are the fundamental concepts of React."
+    },
+    {
+        "id": 2,
+        "title": "Mastering JavaScript",
+        "category": "JavaScript",
+        "description": "Improve your JavaScript programming skills.",
+        "image": "/images/javascript.jpg",
+        "content": "JavaScript is a programming language used to make websites interactive. Developers should understand variables, functions, arrays, objects, promises and asynchronous programming to build modern web applications."
+    },
+    {
+        "id": 3,
+        "title": "Modern CSS Layouts",
+        "category": "CSS",
+        "description": "Build beautiful layouts using Grid and Flexbox.",
+        "image": "/images/css.jpg",
+        "content": "CSS Flexbox is useful for one-dimensional layouts, while CSS Grid provides powerful two-dimensional layouts. Both techniques help developers create flexible and responsive websites."
+    },
+    {
+        "id": 4,
+        "title": "Understanding React Hooks",
+        "category": "React",
+        "description": "Learn how to manage state using React Hooks.",
+        "image": "/images/react-hooks.jpg",
+        "content": "React Hooks allow functional components to use React features such as state. The useState hook manages local state, while useEffect helps synchronize components with external systems."
+    },
+    {
+        "id": 5,
+        "title": "JavaScript ES6 Features",
+        "category": "JavaScript",
+        "description": "Explore modern JavaScript features and syntax.",
+        "image": "/images/javascript-es6.jpg",
+        "content": "ES6 introduced important JavaScript features such as let, const, arrow functions, template literals, destructuring and the spread operator. These features make JavaScript code cleaner and easier to maintain."
+    },
+    {
+        "id": 6,
+        "title": "Responsive Web Design",
+        "category": "CSS",
+        "description": "Create websites that adapt to different screen sizes.",
+        "image": "/images/responsive-design.jpg",
+        "content": "Responsive web design ensures websites work properly on desktops, tablets and mobile phones. Developers use CSS media queries, flexible grids and responsive images to achieve this."
+    }
+]
