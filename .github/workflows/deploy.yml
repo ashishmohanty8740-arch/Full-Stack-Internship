@@ -1,0 +1,74 @@
+name: Deploy Internship Projects
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Assignment 2
+        working-directory: assignment2
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build Major Project
+        working-directory: major_project
+        run: |
+          npm ci
+          npm run build
+
+      - name: Prepare deployment folders
+        run: |
+          mkdir -p site/assignment1
+          mkdir -p site/assignment2
+          mkdir -p site/major_project
+
+          cp -r assignment1/. site/assignment1/
+          cp -r assignment2/dist/. site/assignment2/
+          cp -r major_project/dist/. site/major_project/
+
+          cp site/assignment1/index.html site/index.html
+          touch site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
