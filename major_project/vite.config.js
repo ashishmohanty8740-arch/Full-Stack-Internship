@@ -3,5 +3,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/Full-Stack-Internship/major-project/',
+  base: '/Full-Stack-Internship/major_project/',
 })
